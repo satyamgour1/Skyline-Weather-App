@@ -1,0 +1,136 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: "Inter", sans-serif;
+  color: #0a0f2c;
+  transition: background 0.8s ease, color 0.4s ease;
+  min-height: 100vh;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.35);
+  border-radius: 20px;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+/* ==========================================================
+   GLASS SURFACE
+   ========================================================== */
+.glass {
+  background: rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.dark .glass {
+  background: rgba(18, 25, 53, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.glass-soft {
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.dark .glass-soft {
+  background: rgba(18, 25, 53, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+/* ==========================================================
+   DYNAMIC SKY BACKGROUNDS
+   Applied to the root wrapper via data-sky attribute:
+   condition + "-day" / "-night"
+   ========================================================== */
+[data-sky="clear-day"] {
+  background: linear-gradient(160deg, #56ccf2 0%, #3d5afe 55%, #6a5ff2 100%);
+}
+[data-sky="clear-night"] {
+  background: linear-gradient(160deg, #0a0f2c 0%, #121935 55%, #1c2550 100%);
+}
+[data-sky="clouds-day"] {
+  background: linear-gradient(160deg, #8ea3c4 0%, #5c6f9a 55%, #47578a 100%);
+}
+[data-sky="clouds-night"] {
+  background: linear-gradient(160deg, #131a34 0%, #202a4d 55%, #232c4e 100%);
+}
+[data-sky="rain-day"] {
+  background: linear-gradient(160deg, #3a4d6b 0%, #26466b 55%, #1f3a5c 100%);
+}
+[data-sky="rain-night"] {
+  background: linear-gradient(160deg, #0c1224 0%, #142138 55%, #16233f 100%);
+}
+[data-sky="thunderstorm-day"],
+[data-sky="thunderstorm-night"] {
+  background: linear-gradient(160deg, #1b1d2b 0%, #2b2740 55%, #33284a 100%);
+}
+[data-sky="snow-day"] {
+  background: linear-gradient(160deg, #b6d3f0 0%, #8fa8d6 55%, #7c93c4 100%);
+}
+[data-sky="snow-night"] {
+  background: linear-gradient(160deg, #1c2740 0%, #263252 55%, #2b3a5e 100%);
+}
+[data-sky="mist-day"] {
+  background: linear-gradient(160deg, #a7b3c9 0%, #7c8aa8 55%, #667195 100%);
+}
+[data-sky="mist-night"] {
+  background: linear-gradient(160deg, #232a3f 0%, #2c3550 55%, #303a58 100%);
+}
+
+.sky-veil {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(
+      circle at 85% 8%,
+      rgba(255, 255, 255, 0.22),
+      transparent 40%
+    ),
+    radial-gradient(circle at 10% 90%, rgba(255, 255, 255, 0.12), transparent 35%);
+}
+
+/* ==========================================================
+   DATA / NUMERIC TYPE
+   ========================================================== */
+.font-data {
+  font-family: "JetBrains Mono", monospace;
+  letter-spacing: 0.02em;
+}
+
+/* ==========================================================
+   SKELETON LOADER
+   ========================================================== */
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.08) 0%,
+    rgba(255, 255, 255, 0.22) 50%,
+    rgba(255, 255, 255, 0.08) 100%
+  );
+  background-size: 800px 100%;
+  animation: shimmer 1.6s linear infinite;
+}
